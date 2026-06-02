@@ -20,13 +20,17 @@ export default function CheckoutPage() {
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          /* TODO: track "checkout_completed" via pendo */
+          const form = e.currentTarget;
+          const email = new FormData(form).get("email") as string;
+          pendo.track("checkout_completed", {
+            email,
+          });
           setSubmitted(true);
         }}
       >
         <label>
           Email
-          <input type="email" required style={{ marginLeft: "0.5rem" }} />
+          <input name="email" type="email" required style={{ marginLeft: "0.5rem" }} />
         </label>
         <button type="submit" style={{ marginLeft: "1rem" }}>
           Place order
