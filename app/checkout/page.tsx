@@ -20,7 +20,12 @@ export default function CheckoutPage() {
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          /* TODO: track "checkout_completed" via pendo */
+          const form = e.currentTarget;
+          const emailInput = form.querySelector<HTMLInputElement>("input[type='email']");
+          pendo.track("checkout_completed", {
+            email_provided: Boolean(emailInput?.value),
+            currency: "USD",
+          });
           setSubmitted(true);
         }}
       >

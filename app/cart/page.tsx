@@ -21,7 +21,17 @@ export default function CartPage() {
       </p>
       <button
         type="button"
-        onClick={() => setItems(addItem(items, { name: "Widget", priceUsd: 9.99 }))}
+        onClick={() => {
+          const newItem: CartItem = { name: "Widget", priceUsd: 9.99 };
+          const updated = addItem(items, newItem);
+          pendo.track("cart_item_added", {
+            item_name: newItem.name,
+            item_price_usd: newItem.priceUsd,
+            cart_item_count: updated.length,
+            cart_total_usd: getTotal(updated),
+          });
+          setItems(updated);
+        }}
       >
         Add a widget
       </button>
