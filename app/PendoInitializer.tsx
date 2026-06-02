@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-export default function PendoInitializer() {
+export default function PendoInitializer(): null {
   useEffect(() => {
     pendo.initialize({
       visitor: {
